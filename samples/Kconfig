@@ -258,6 +258,8 @@ config SAMPLE_TPS6594_PFSM
 	help
 	  Build a sample program to work with PFSM devices.
 
+source "samples/arm64/Kconfig"
+
 config SAMPLE_WATCHDOG
 	bool "watchdog sample"
 	depends on CC_CAN_LINK

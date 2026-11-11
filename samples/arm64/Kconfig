@@ -1,0 +1,11 @@
+
+config SAMPLE_ARM64_SVE
+	bool "Build arm64 SVE sample driver"
+	depends on ARM64 && ARM64_SVE && KERNEL_MODE_NEON
+	help
+	  Build a simple arm64 kernel driver that enters kernel FP/SIMD context
+	  and touches SVE Z registers from a short assembly helper.
+
+	  The driver creates /dev/sve_test. Writing "1" starts the SVE test
+	  loop, writing "0" stops it. The driver itself is initialized during
+	  boot so the control node is ready after startup.

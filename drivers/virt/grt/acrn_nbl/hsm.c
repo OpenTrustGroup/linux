@@ -337,7 +337,7 @@ static long acrn_dev_ioctl(struct file *filp, unsigned int cmd,
 		if (IS_ERR(msi))
 			return PTR_ERR(msi);
 
-		ret = hcall_inject_msi(vm->vmid, virt_to_phys(msi));
+		ret = hcall_inject_msi(vm->vmid, msi->msi_addr, msi->msi_data);
 		if (ret < 0)
 			dev_dbg(acrn_dev.this_device,
 				"Failed to inject MSI!\n");

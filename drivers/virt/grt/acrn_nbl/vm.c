@@ -149,24 +149,16 @@ int acrn_vm_destroy(struct acrn_vm *vm)
  */
 int acrn_msi_inject(struct acrn_vm *vm, u64 msi_addr, u64 msi_data)
 {
-	struct acrn_msi_entry *msi;
 	int ret;
-
-	/* might be used in interrupt context, so use GFP_ATOMIC */
-	msi = kzalloc(sizeof(*msi), GFP_ATOMIC);
-	if (!msi)
-		return -ENOMEM;
 
 	/*
 	 * msi_addr: addr[19:12] with dest vcpu id
 	 * msi_data: data[7:0] with vector
+	 * Both values are passed in the call's registers.
 	 */
-	msi->msi_addr = msi_addr;
-	msi->msi_data = msi_data;
-	ret = hcall_inject_msi(vm->vmid, virt_to_phys(msi));
+	ret = hcall_inject_msi(vm->vmid, msi_addr, msi_data);
 	if (ret < 0)
 		dev_err(acrn_dev.this_device,
 			"Failed to inject MSI to VM %u!\n", vm->vmid);
-	kfree(msi);
 	return ret;
 }

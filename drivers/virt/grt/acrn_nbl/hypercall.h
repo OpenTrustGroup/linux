@@ -138,13 +138,14 @@ static inline long hcall_set_vcpu_regs(u64 vmid, u64 regs_state)
 /**
  * hcall_inject_msi() - Deliver a MSI interrupt to a User VM
  * @vmid:	User VM ID
- * @msi:	Service VM GPA of MSI message
+ * @msi_addr:	MSI address, or SPI irq when @msi_data is ~0ULL
+ * @msi_data:	MSI data, or ~0ULL for a traditional SPI interrupt
  *
  * Return: 0 on success, <0 on failure
  */
-static inline long hcall_inject_msi(u64 vmid, u64 msi)
+static inline long hcall_inject_msi(u64 vmid, u64 msi_addr, u64 msi_data)
 {
-	return acrn_hypercall2(HC_INJECT_MSI, vmid, msi);
+	return acrn_hypercall3(HC_INJECT_MSI, vmid, msi_addr, msi_data);
 }
 
 /**

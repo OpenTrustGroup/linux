@@ -32,6 +32,15 @@ struct nbl_trace {
 
 static struct nbl_trace g_nbl_trace;
 
+/*
+ * The hypervisor may describe more tracer groups than this driver knows
+ * (a newer Nebula adds groups at the end): look at the ones it knows only.
+ */
+static inline u32 get_tracer_cnt(nbl_trace_header_t *header)
+{
+    return min(header->tracer_cnt, (u32)GRP_TYPE_CNT);
+}
+
 static nbl_tracer_init tracer_ops[GRP_TYPE_CNT] = {
     [GRP_VCPU_EXEC] = vcpu_exec_init,
     [GRP_VCPU_RUN_ACCUM] = vcpu_exec_accum_init,
@@ -69,7 +78,7 @@ static int trace_available_show(struct seq_file *s, void *data)
     seq_printf(s, "Available tools:\n");
     seq_printf(s, "----------------------\n");
 
-    for (i = 0; i < header->tracer_cnt; i++) {
+    for (i = 0; i < get_tracer_cnt(header); i++) {
         seq_printf(s, "  %02d: %-32s: %s\n", i, header->tracers[i].name,
                 header->tracers[i].supported ? "Support" : "");
     }
@@ -110,7 +119,7 @@ static int nbl_trace_init_tracers(struct nbl_trace *tc)
 {
     int i, ret;
     size_t sz;
-    u32 ntracer = tc->header->tracer_cnt;
+    u32 ntracer = get_tracer_cnt(tc->header);
 
     sz = sizeof(struct nbl_tracer_data) * ntracer;
     tc->tracer_datas = kzalloc(sz, GFP_KERNEL);

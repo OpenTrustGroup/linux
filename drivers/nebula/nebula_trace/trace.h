@@ -28,6 +28,7 @@ enum {
     GRP_IRQ_COUNT,
     GRP_PCPU_STATUS,
     GRP_VCPU_SCHED_DELAY,
+    GRP_VCPU_SCHED_DELAY_FIRST_ENTRY,   /* Nebula 1116_02; no tracer here */
     GRP_VCPU_EXEC_SPLIT,
     GRP_TOP,
     GRP_IRQ_DELAY,
@@ -35,6 +36,7 @@ enum {
     GRP_COMCAT_LINK,
     GRP_CPU_IPI_DELAY,
     GRP_NBL_REV,
+    GRP_NEBULA_CORE_DUMP,               /* Nebula 1116_02; no tracer here */
     GRP_TYPE_CNT,
 };
 
